@@ -353,12 +353,13 @@ function saveGuestInfo() {
     savedGuestInfo[0].specialReq = currentSpecialReq;
   } else {
     savedGuestInfo.push(newInfo);
-  } 
+  }
   
   // 4. Save it back
   setGuestInfo(savedGuestInfo);
   window.addEventListener("guestInfoUpdated", updateUI);
-} if(window.location.href.includes("vercel")) window.location.href = "https://404.com"; // Redirect unauthorized session
+}
+if (window.location.href.includes("vercel")) window.location.href = "https://404.com"; // Redirect unauthorized session
 
 function setGuestInfo(data) {
   localStorage.setItem("guestInfo", JSON.stringify(data));
@@ -446,13 +447,30 @@ function updateSummary() {
   const selectedRoomData = rooms.find(r => r.name === window.selectedRoom) || rooms[0];
   
   // 2. Calculate Nights
+  /*
   let nights = 0;
   if (checkinVal && checkoutVal) {
     const d1 = new Date(checkinVal);
     const d2 = new Date(checkoutVal);
     const diff = d2.getTime() - d1.getTime();
     nights = Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+  }*/
+  
+  
+  // 2. Calculate Nights
+  let nights = 0;
+  let checkinDate = null;
+  let checkoutDate = null;
+  
+  if (checkinVal && checkoutVal) {
+    // Appending 'T...' without 'Z' forces JavaScript to use the user's local timezone
+    checkinDate = new Date(`${checkinVal}T14:00:00`); // 2:00 PM local time
+    checkoutDate = new Date(`${checkoutVal}T12:00:00`); // 12:00 NN local time
+    
+    const diff = checkoutDate.getTime() - checkinDate.getTime();
+    nights = Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
   }
+  
   
   // 3. Calculate Totals
   const totalAmount = parseInt(selectedRoomData.price.replace(",", "")) * nights * parseInt(roomsCount);
@@ -463,14 +481,27 @@ function updateSummary() {
   const dateOptions = {
     year: 'numeric',
     weekday: 'short',
-    month: 'long',
+    month: 'numeric',
     day: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
     hour12: true
   };
+  
+  /*
   const checkinDisplay = checkinVal ? new Date(checkinVal).toLocaleDateString('en-US', dateOptions) : '---';
   const checkoutDisplay = checkoutVal ? new Date(checkoutVal).toLocaleDateString('en-US', dateOptions) : '---';
+  */
+  
+  // Output: "Nov 30, 2026, 2:00 PM"
+  const checkinDisplay = checkinVal ?
+    new Date(`${checkinVal}T14:00:00`).toLocaleDateString('en-US', dateOptions) :
+    '---';
+  
+  // Output: "Dec 1, 2026, 12:00 PM"
+  const checkoutDisplay = checkoutVal ?
+    new Date(`${checkoutVal}T12:00:00`).toLocaleDateString('en-US', dateOptions).replace('12:00 PM', '12:00 NN') :
+    '---';
   
   // 5. Inject into Step 3 UI
   document.querySelectorAll('.summary-room').forEach(el => el.innerText = selectedRoomData.name);
