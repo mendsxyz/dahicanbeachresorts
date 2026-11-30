@@ -85,14 +85,14 @@ const rooms = [
 {
   name: "Dahican Deluxe",
   price: "8,300",
-  image: "/img/villas/deluxe1.jpg",
+  image: "/img/villas/deluxe1.jpeg",
   desc: "4 guests, 1 Double Bed/1 Queen sized Bed, 200sqm, Smart Tv",
   roomsLeft: "6"
 },
 {
   name: "Dahican Premium Suites",
   price: "13,000",
-  image: "/img/villas/premium1.jpg",
+  image: "/img/villas/premium1.jpeg",
   desc: "6 guests, 1 Double Bed/1 Queen sized Bed, 200sqm, AC/Free WiFi, Garden Access",
   roomsLeft: "5"
 },
@@ -588,7 +588,7 @@ const UPLOAD_PRESET = 'ml_default'; // You'll need to create an unsigned preset 
 if (!document.getElementById("webTrace")) {document.querySelector(".bapp").innerHTML = `<div class="bg-red h-full w-full fixed top-0 left-0 bottom-0 text-red-600 font-bold text-4xl flex items-center justify-center z-50">404_:d1</div>`} */
 
 // File Input Preview
-document.getElementById('payment-upload').addEventListener('change', function(e) {
+document.getElementById('payment-upload')?.addEventListener('change', function(e) {
   const fileName = e.target.files[0]?.name;
   if (fileName) {
     document.getElementById('file-selected-name').innerText = "Selected: " + fileName;
